@@ -1,0 +1,18 @@
+# nginx configuration for fuzz_http_request. mayhem/build.sh appends the server block
+# of upstream's test/etc/nginx/conf.d/test.conf (every module mode, one location each),
+# rewritten to listen on a private unix socket, serve empty_gif instead of static files,
+# and read key files from the harness's temp dir (%TMPDIR% is substituted at startup).
+error_log stderr emerg;
+pid %TMPDIR%/nginx.pid;
+events {
+    worker_connections 8;
+}
+http {
+    access_log off;
+    keepalive_timeout 0;
+    lingering_close off;
+    client_body_temp_path %TMPDIR%/client_body_temp;
+    proxy_temp_path %TMPDIR%/proxy_temp;
+    fastcgi_temp_path %TMPDIR%/fastcgi_temp;
+    uwsgi_temp_path %TMPDIR%/uwsgi_temp;
+    scgi_temp_path %TMPDIR%/scgi_temp;

@@ -1,0 +1,9 @@
+project: savantenvs/ngx-http-auth-jwt-module
+target: fuzz_http_request
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_http_request/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_http_request
+    libfuzzer: true
+    timeout: 5

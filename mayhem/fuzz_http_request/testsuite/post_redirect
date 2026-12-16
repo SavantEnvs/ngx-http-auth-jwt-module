@@ -1,0 +1,5 @@
+POST /secure/cookie/default HTTP/1.1
+Host: localhost:8080
+Content-Length: 3
+
+a=b
